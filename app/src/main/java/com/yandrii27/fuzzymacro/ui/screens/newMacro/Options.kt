@@ -145,3 +145,89 @@ val limitationOptions = listOf(
         R.drawable.location_24dp
     )
 )
+
+@Composable
+fun Chips(
+    options: List<OptionItem>,
+    onOptionClick: (OptionSection, OptionType) -> Unit
+) {
+    options.forEach { option ->
+        AssistChip(
+            colors = AssistChipDefaults.assistChipColors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                labelColor = MaterialTheme.colorScheme.onSurface
+            ),
+            onClick = { onOptionClick(option.section, option.type) },
+            label = {
+                Text(
+                    stringResource(option.labelResourceID),
+                    fontWeight = FontWeight.Bold
+                )
+            },
+            leadingIcon = {
+                Icon(
+                    painterResource(option.leadingIconResourceID),
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary
+                )
+            },
+            shape = RoundedCornerShape(12.dp)
+        )
+    }
+}
+
+@Composable
+fun ListSurface(
+    options: List<OptionItem>,
+    onOptionClick: (OptionSection, OptionType) -> Unit
+) {
+    options.forEach { option ->
+        OutlinedCard(
+            onClick = { onOptionClick(option.section, option.type) },
+            shape = RoundedCornerShape(16.dp),
+            modifier = Modifier.fillMaxWidth(),
+            colors = CardDefaults.outlinedCardColors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainerLow
+            )
+        ) {
+            ListItem(
+                headlineContent = {
+                    Text(
+                        stringResource(option.labelResourceID),
+                        fontWeight = FontWeight.Bold
+                    )
+                },
+                supportingContent = {
+                    Text(
+                        stringResource(option.subLabelResourceID)
+                    )
+                },
+                leadingContent = {
+                    Box(
+                        modifier = Modifier.background(
+                            color = MaterialTheme.colorScheme.primaryContainer,
+                            shape = RoundedCornerShape(12.dp)
+                        )
+                    ) {
+                        Icon(
+                            painterResource(option.leadingIconResourceID),
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                            modifier = Modifier.padding(8.dp)
+                        )
+                    }
+                },
+                trailingContent = {
+                    Icon(
+                        painterResource(R.drawable.arrow_right_24dp),
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                },
+                colors = ListItemDefaults.colors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainerLow
+                )
+            )
+        }
+    }
+}
