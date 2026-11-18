@@ -93,7 +93,26 @@ fun AppNavigation() {
                 )
             }
 
+            composable("appSelector") {
+                AppSelector(
+                    onBackClick = { navController.popBackStack() },
+                    onAppChoice = { packageName ->
+                        navController.navigate("appTrigger/$packageName")
+                    }
+                )
+            }
 
+            composable("appTrigger/{packageName}") { navBackStackEntry ->
+                val packageName = navBackStackEntry.arguments?.getString("packageName")
+
+                packageName?.let { name ->
+                    AppTriggerScreen(
+                        packageName = name,
+                        onBackClick = { navController.popBackStack() },
+                        onSelect = { navController.navigate("newMacro") }
+                    )
+                }
+            }
         }
     }
 }
