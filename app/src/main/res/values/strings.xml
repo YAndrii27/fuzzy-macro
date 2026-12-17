@@ -61,4 +61,8 @@
     <string name="from">From</string>
     <string name="to">To</string>
     <string name="active_days">Active Days</string>
+    <string name="target_app">Target App</string>
+    <string name="choose_action">Choose an Action</string>
+    <string name="write_to_file">Write to File</string>
+    <string name="read_from_file">Read from File</string>
 </resources>

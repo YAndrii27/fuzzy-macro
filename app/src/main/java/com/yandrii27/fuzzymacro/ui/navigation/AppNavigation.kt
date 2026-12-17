@@ -13,9 +13,10 @@ import com.yandrii27.fuzzymacro.ui.screens.newMacro.OptionSection
 import com.yandrii27.fuzzymacro.ui.screens.newMacro.OptionType
 import com.yandrii27.fuzzymacro.ui.screens.newMacro.app.AppSelector
 import com.yandrii27.fuzzymacro.ui.screens.newMacro.app.AppTriggerScreen
-import com.yandrii27.fuzzymacro.ui.screens.newMacro.date.datetime.DateTimeScreen
 import com.yandrii27.fuzzymacro.ui.screens.newMacro.date.DateTimeTriggerChoiceScreen
+import com.yandrii27.fuzzymacro.ui.screens.newMacro.date.datetime.DateTimeScreen
 import com.yandrii27.fuzzymacro.ui.screens.newMacro.date.interval.IntervalScreen
+import com.yandrii27.fuzzymacro.ui.screens.newMacro.files.FilesScreen
 
 @Composable
 fun AppNavigation() {
@@ -55,7 +56,7 @@ fun AppNavigation() {
                                     OptionType.APP -> {}
                                     OptionType.DEVICE_STATE -> {}
                                     OptionType.SETTINGS -> {}
-                                    OptionType.FILES -> {}
+                                    OptionType.FILES -> navController.navigate("files")
                                     OptionType.NOTIFICATIONS -> {}
                                     OptionType.LOCATION -> {}
                                     else -> {}
@@ -119,6 +120,10 @@ fun AppNavigation() {
                     onBackClick = { navController.popBackStack() },
                     onSaveClick = { navController.navigate("newMacro") }
                 )
+            }
+
+            composable("files") {
+                FilesScreen()
             }
         }
     }
