@@ -15,37 +15,29 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.ElevatedCard
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.ListItem
-import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.google.accompanist.drawablepainter.rememberDrawablePainter
 import com.yandrii27.fuzzymacro.R
+import com.yandrii27.fuzzymacro.ui.components.OptionCard
+import com.yandrii27.fuzzymacro.ui.components.TopBarWithBackButton
 
 enum class AppTrigger {
     OPENED,
     CLOSED
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AppTriggerScreen(
     packageName: String,
@@ -66,25 +58,9 @@ fun AppTriggerScreen(
 
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = {
-                    Text(
-                        stringResource(R.string.choose_trigger),
-                        style = MaterialTheme.typography.headlineMedium,
-                        fontWeight = FontWeight.Bold
-                    )
-                },
-                navigationIcon = {
-                    IconButton(onClick = onBackClick) {
-                        Icon(
-                            painterResource(R.drawable.arrow_back_24dp),
-                            contentDescription = stringResource(R.string.back)
-                        )
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.background
-                )
+            TopBarWithBackButton(
+                title = R.string.choose_trigger,
+                onBackClick = onBackClick
             )
         },
         containerColor = MaterialTheme.colorScheme.background
@@ -97,7 +73,6 @@ fun AppTriggerScreen(
                 .padding(horizontal = 16.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            // App Header Card
             OutlinedCard(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(20.dp),
@@ -124,7 +99,7 @@ fun AppTriggerScreen(
                     }
                     Column {
                         Text(
-                            text = "Target App",
+                            text = stringResource(R.string.target_app),
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.7f)
                         )
@@ -138,79 +113,17 @@ fun AppTriggerScreen(
                 }
             }
 
-            // Trigger 1: App Opens
-            ElevatedCard(
-                onClick = { onSelect(AppTrigger.OPENED) },
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(16.dp),
-                colors = CardDefaults.elevatedCardColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainerLow
-                )
-            ) {
-                ListItem(
-                    headlineContent = {
-                        Text(
-                            stringResource(R.string.app_opens, appName),
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold
-                        )
-                    },
-                    leadingContent = {
-                        Icon(
-                            painterResource(R.drawable.window_24dp),
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.primary
-                        )
-                    },
-                    trailingContent = {
-                        Icon(
-                            painterResource(R.drawable.arrow_right_24dp),
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    },
-                    colors = ListItemDefaults.colors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainerLow
-                    )
-                )
-            }
+            OptionCard(
+                headline = stringResource(R.string.app_opens, appName),
+                leadingIcon = R.drawable.window_24dp,
+                onClick = { onSelect(AppTrigger.OPENED) }
+            )
 
-            // Trigger 2: App Closes
-            ElevatedCard(
-                onClick = { onSelect(AppTrigger.CLOSED) },
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(16.dp),
-                colors = CardDefaults.elevatedCardColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainerLow
-                )
-            ) {
-                ListItem(
-                    headlineContent = {
-                        Text(
-                            stringResource(R.string.app_closes, appName),
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold
-                        )
-                    },
-                    leadingContent = {
-                        Icon(
-                            painterResource(R.drawable.window_24dp),
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.primary
-                        )
-                    },
-                    trailingContent = {
-                        Icon(
-                            painterResource(R.drawable.arrow_right_24dp),
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    },
-                    colors = ListItemDefaults.colors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainerLow
-                    )
-                )
-            }
+            OptionCard(
+                headline = stringResource(R.string.app_closes, appName),
+                leadingIcon = R.drawable.window_24dp,
+                onClick = { onSelect(AppTrigger.CLOSED) }
+            )
         }
     }
 }
