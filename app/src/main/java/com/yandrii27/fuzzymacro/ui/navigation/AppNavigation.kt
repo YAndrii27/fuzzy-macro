@@ -123,7 +123,18 @@ fun AppNavigation() {
             }
 
             composable("files") {
-                FilesScreen()
+                FilesScreen(
+                    onReadFromFileClick = { navController.navigate("readFromFile") },
+                    onWriteToFileClick = { navController.navigate("writeToFile") }
+                )
+            }
+
+            composable("readFromFile") {
+
+            }
+
+            composable("writeToFile") {
+
             }
         }
     }

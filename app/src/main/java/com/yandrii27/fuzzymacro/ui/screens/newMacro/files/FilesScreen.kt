@@ -16,7 +16,10 @@ import com.yandrii27.fuzzymacro.ui.components.OptionCard
 import com.yandrii27.fuzzymacro.ui.components.TopBarWithBackButton
 
 @Composable
-fun FilesScreen() {
+fun FilesScreen(
+    onReadFromFileClick: () -> Unit,
+    onWriteToFileClick: () -> Unit
+) {
     Scaffold(
         topBar = {
             TopBarWithBackButton(
@@ -37,13 +40,13 @@ fun FilesScreen() {
             OptionCard(
                 headline = R.string.read_from_file,
                 leadingIcon = R.drawable.read_file_24dp,
-                onClick = {}
+                onClick = { onReadFromFileClick() }
             )
 
             OptionCard(
                 headline = R.string.write_to_file,
                 leadingIcon = R.drawable.write_file_24dp,
-                onClick = {}
+                onClick = { onWriteToFileClick() }
             )
         }
     }
