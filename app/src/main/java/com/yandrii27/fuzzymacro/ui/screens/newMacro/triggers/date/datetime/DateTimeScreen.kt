@@ -1,4 +1,4 @@
-package com.yandrii27.fuzzymacro.ui.screens.newMacro.date.datetime
+package com.yandrii27.fuzzymacro.ui.screens.newMacro.triggers.date.datetime
 
 import android.text.format.DateFormat
 import androidx.compose.foundation.layout.Arrangement

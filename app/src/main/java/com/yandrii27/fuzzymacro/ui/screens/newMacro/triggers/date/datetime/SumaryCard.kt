@@ -1,4 +1,4 @@
-package com.yandrii27.fuzzymacro.ui.screens.newMacro.date.datetime
+package com.yandrii27.fuzzymacro.ui.screens.newMacro.triggers.date.datetime
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row

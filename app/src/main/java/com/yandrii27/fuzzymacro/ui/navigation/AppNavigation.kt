@@ -11,12 +11,12 @@ import com.yandrii27.fuzzymacro.ui.screens.macros.MacrosScreen
 import com.yandrii27.fuzzymacro.ui.screens.newMacro.NewMacroScreen
 import com.yandrii27.fuzzymacro.ui.screens.newMacro.OptionSection
 import com.yandrii27.fuzzymacro.ui.screens.newMacro.OptionType
-import com.yandrii27.fuzzymacro.ui.screens.newMacro.app.AppSelector
-import com.yandrii27.fuzzymacro.ui.screens.newMacro.app.AppTriggerScreen
-import com.yandrii27.fuzzymacro.ui.screens.newMacro.date.DateTimeTriggerChoiceScreen
-import com.yandrii27.fuzzymacro.ui.screens.newMacro.date.datetime.DateTimeScreen
-import com.yandrii27.fuzzymacro.ui.screens.newMacro.date.interval.IntervalScreen
-import com.yandrii27.fuzzymacro.ui.screens.newMacro.files.FilesScreen
+import com.yandrii27.fuzzymacro.ui.screens.newMacro.actions.files.FilesScreen
+import com.yandrii27.fuzzymacro.ui.screens.newMacro.triggers.app.AppSelector
+import com.yandrii27.fuzzymacro.ui.screens.newMacro.triggers.app.AppTriggerScreen
+import com.yandrii27.fuzzymacro.ui.screens.newMacro.triggers.date.DateTimeTriggerChoiceScreen
+import com.yandrii27.fuzzymacro.ui.screens.newMacro.triggers.date.datetime.DateTimeScreen
+import com.yandrii27.fuzzymacro.ui.screens.newMacro.triggers.date.interval.IntervalScreen
 
 @Composable
 fun AppNavigation() {

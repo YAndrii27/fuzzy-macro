@@ -1,4 +1,4 @@
-package com.yandrii27.fuzzymacro.ui.screens.newMacro.files
+package com.yandrii27.fuzzymacro.ui.screens.newMacro.actions.files
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column

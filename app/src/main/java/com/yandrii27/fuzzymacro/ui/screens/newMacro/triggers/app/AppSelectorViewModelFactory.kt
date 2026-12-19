@@ -1,4 +1,4 @@
-package com.yandrii27.fuzzymacro.ui.screens.newMacro.app
+package com.yandrii27.fuzzymacro.ui.screens.newMacro.triggers.app
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider

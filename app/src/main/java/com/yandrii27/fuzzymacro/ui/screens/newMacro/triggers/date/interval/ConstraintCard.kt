@@ -1,4 +1,4 @@
-package com.yandrii27.fuzzymacro.ui.screens.newMacro.date.interval
+package com.yandrii27.fuzzymacro.ui.screens.newMacro.triggers.date.interval
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column

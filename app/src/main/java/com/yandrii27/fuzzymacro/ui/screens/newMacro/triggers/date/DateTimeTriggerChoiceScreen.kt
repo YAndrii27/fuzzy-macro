@@ -1,4 +1,4 @@
-package com.yandrii27.fuzzymacro.ui.screens.newMacro.date
+package com.yandrii27.fuzzymacro.ui.screens.newMacro.triggers.date
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes

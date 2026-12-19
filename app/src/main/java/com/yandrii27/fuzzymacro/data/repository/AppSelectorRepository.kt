@@ -3,7 +3,7 @@ package com.yandrii27.fuzzymacro.data.repository
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
-import com.yandrii27.fuzzymacro.ui.screens.newMacro.app.AppItem
+import com.yandrii27.fuzzymacro.ui.screens.newMacro.triggers.app.AppItem
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 

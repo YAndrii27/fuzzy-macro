@@ -1,4 +1,4 @@
-package com.yandrii27.fuzzymacro.ui.screens.newMacro.date.interval
+package com.yandrii27.fuzzymacro.ui.screens.newMacro.triggers.date.interval
 
 import com.yandrii27.fuzzymacro.domain.model.IntervalUnit
 
