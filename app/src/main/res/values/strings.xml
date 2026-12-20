@@ -65,4 +65,23 @@
     <string name="choose_action">Choose an Action</string>
     <string name="write_to_file">Write to File</string>
     <string name="read_from_file">Read from File</string>
+    <string name="what_to_write">What to Write to File?</string>
+    <string name="write_mode">Write Mode</string>
+    <string name="write_mode_explanation">Choose how text is written to the target file</string>
+    <string name="mode_overwrite">Overwrite</string>
+    <string name="mode_overwrite_desc">Replaces all existing content in the file</string>
+    <string name="mode_append_new_line">Append (New Line)</string>
+    <string name="mode_append_new_line_desc">Adds text on a new line at the end of the file</string>
+    <string name="mode_append_end">Append (End of File)</string>
+    <string name="mode_append_end_desc">Adds text directly to the end of the file without a new line</string>
+    <string name="file_content">Content to Write</string>
+    <string name="file_content_placeholder">Enter text or select dynamic variables below...</string>
+    <string name="insert_variable">Quick Variables</string>
+    <string name="summary_title">Action Summary</string>
+    <string name="clear_text">Clear text</string>
+    <string name="var_timestamp">Timestamp</string>
+    <string name="var_date">Date</string>
+    <string name="var_time">Time</string>
+    <string name="var_device_state">Device State</string>
+    <string name="chars_count">%1$d characters</string>
 </resources>

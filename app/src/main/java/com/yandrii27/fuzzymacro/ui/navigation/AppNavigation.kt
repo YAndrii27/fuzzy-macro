@@ -12,6 +12,7 @@ import com.yandrii27.fuzzymacro.ui.screens.newMacro.NewMacroScreen
 import com.yandrii27.fuzzymacro.ui.screens.newMacro.OptionSection
 import com.yandrii27.fuzzymacro.ui.screens.newMacro.OptionType
 import com.yandrii27.fuzzymacro.ui.screens.newMacro.actions.files.FilesScreen
+import com.yandrii27.fuzzymacro.ui.screens.newMacro.actions.files.writeToFile.WriteToFileScreen
 import com.yandrii27.fuzzymacro.ui.screens.newMacro.triggers.app.AppSelector
 import com.yandrii27.fuzzymacro.ui.screens.newMacro.triggers.app.AppTriggerScreen
 import com.yandrii27.fuzzymacro.ui.screens.newMacro.triggers.date.DateTimeTriggerChoiceScreen
@@ -124,17 +125,17 @@ fun AppNavigation() {
 
             composable("files") {
                 FilesScreen(
-                    onReadFromFileClick = { navController.navigate("readFromFile") },
+                    onBackClick = { navController.popBackStack() },
+                    onReadFromFileClick = { navController.navigate("newMacro") },
                     onWriteToFileClick = { navController.navigate("writeToFile") }
                 )
             }
 
-            composable("readFromFile") {
-
-            }
-
             composable("writeToFile") {
-
+                WriteToFileScreen(
+                    onBackClick = { navController.popBackStack() },
+                    onSaveClick = { _, _ -> navController.navigate("newMacro") }
+                )
             }
         }
     }
