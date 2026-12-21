@@ -18,6 +18,7 @@ import com.yandrii27.fuzzymacro.ui.screens.newMacro.triggers.app.AppTriggerScree
 import com.yandrii27.fuzzymacro.ui.screens.newMacro.triggers.date.DateTimeTriggerChoiceScreen
 import com.yandrii27.fuzzymacro.ui.screens.newMacro.triggers.date.datetime.DateTimeScreen
 import com.yandrii27.fuzzymacro.ui.screens.newMacro.triggers.date.interval.IntervalScreen
+import com.yandrii27.fuzzymacro.ui.screens.newMacro.triggers.location.LocationScreen
 
 @Composable
 fun AppNavigation() {
@@ -45,7 +46,7 @@ fun AppNavigation() {
                                     OptionType.APP -> navController.navigate("appSelector")
                                     OptionType.DEVICE_STATE -> {}
                                     OptionType.DATE_OR_TIME -> navController.navigate("dateTime")
-                                    OptionType.LOCATION -> {}
+                                    OptionType.LOCATION -> navController.navigate("location")
                                     OptionType.SETTINGS -> {}
                                     OptionType.FILES -> {}
                                     OptionType.NOTIFICATIONS -> {}
@@ -69,7 +70,7 @@ fun AppNavigation() {
                                     OptionType.APP -> {}
                                     OptionType.DEVICE_STATE -> {}
                                     OptionType.DATE_OR_TIME -> {}
-                                    OptionType.LOCATION -> {}
+                                    OptionType.LOCATION -> navController.navigate("location")
                                     OptionType.SETTINGS -> {}
                                     OptionType.FILES -> {}
                                     OptionType.NOTIFICATIONS -> {}
@@ -135,6 +136,13 @@ fun AppNavigation() {
                 WriteToFileScreen(
                     onBackClick = { navController.popBackStack() },
                     onSaveClick = { _, _ -> navController.navigate("newMacro") }
+                )
+            }
+
+            composable("location") {
+                LocationScreen(
+                    onBackClick = { navController.popBackStack() },
+                    onSaveClick = { _, _, _, _ -> navController.navigate("newMacro") }
                 )
             }
         }
